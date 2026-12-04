@@ -1,0 +1,60 @@
+# course-tutor
+
+An AI tutor skill that teaches you any subject from your own course notes. Give it your notes
+(PDFs, slides, Markdown, scans), and it builds a lesson plan from them, then teaches one idea at a
+time, textbook-style, with a diagram and a check question in every section, guided re-derivations
+of the key results, and spaced practice quizzes. It keeps a small progress record per subject, so
+each session picks up where the last one stopped.
+
+It is a single `SKILL.md` in the open Agent Skills format, so it works in Claude (claude.ai,
+desktop, Claude Code) and OpenAI Codex, and its text works as instructions in any chat app.
+
+## How a course runs
+
+1. **First session:** it skims your notes, asks your goal (an exam, understanding, problem sets)
+   and how far along you are, and writes `CURRICULUM.md`: lessons in dependency order, each with
+   its note pages, outcomes and the derivations worth working out yourself.
+2. **Lessons:** a few questions to find what you already understand, a short plan (at most eight
+   ideas), then a numbered section per idea: why it is needed, the idea in depth, a diagram, a
+   worked example, a summary and one check question. Miss the check and it repairs the missing
+   piece and asks again differently.
+3. **Re-derive mode:** for a key result it states the problem, not the answer, and lets you
+   derive it step by step, adding the assumption you missed or narrowing to two or three moves
+   when you are stuck.
+4. **Practice:** short quizzes on what is due, with gaps that double each time you get an idea
+   right (2, 4, 8, 16, 30 days).
+
+Your notes come first: it follows their notation and cites the page for each point. It may add
+standard material the notes skip, always marked **Beyond the notes**.
+
+Files it keeps, one folder per subject (default `courses/<subject>/`): `notes/`, `CURRICULUM.md`,
+`knowledge.md` (what you hold and when it is due), `sessions.md` (one line per session).
+
+## Install
+
+**Claude (claude.ai, desktop app):** zip the `course-tutor` folder and upload it
+under Settings, Capabilities, Skills. Then say "tutor me on <subject> from these notes".
+
+**Claude Code:** copy the `course-tutor` folder to `~/.claude/skills/`.
+
+**Codex (CLI, IDE, app):**
+
+```powershell
+# Windows
+git clone https://github.com/mat-1-0/course-tutor; powershell -ExecutionPolicy Bypass -File course-tutor\install.ps1
+```
+
+```bash
+# macOS / Linux
+git clone https://github.com/mat-1-0/course-tutor && sh course-tutor/install.sh
+```
+
+This copies the skill to `~/.agents/skills/course-tutor/`, the user-level folder Codex reads.
+Restart Codex and call it with `$course-tutor`.
+
+**Any other chat app:** paste `course-tutor/SKILL.md` into a project's instructions, and attach your
+notes and progress files in each chat.
+
+## Credits
+
+The re-derive mode is adapted from [Rederive](https://github.com/EricJujianZou/rederive) (MIT).

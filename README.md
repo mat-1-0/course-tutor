@@ -6,7 +6,11 @@ time, textbook-style, with a diagram and a check question in every section, guid
 of the key results, and spaced practice quizzes. It keeps a small progress record per subject, so
 each session picks up where the last one stopped.
 
-It is a single `SKILL.md` in the open Agent Skills format, so it works in Claude (claude.ai,
+A second skill, `course-tutor-exam-prep`, drills you for exams on a topic: rounds of exam-style
+problems from your notes and problem sheets (answer in text or with a photo of your working), a
+review of what was right and wrong, then another round built from your mistakes.
+
+Each skill is a single `SKILL.md` in the open Agent Skills format, so it works in Claude (claude.ai,
 desktop, Claude Code) and OpenAI Codex, and its text works as instructions in any chat app.
 
 ## How a course runs
@@ -22,20 +26,31 @@ desktop, Claude Code) and OpenAI Codex, and its text works as instructions in an
    derive it step by step, adding the assumption you missed or narrowing to two or three moves
    when you are stuck.
 4. **Practice:** short quizzes on what is due, with gaps that double each time you get an idea
-   right (2, 4, 8, 16, 30 days).
+   right (2, 4, 8, 16, 30 days). Nothing counts as solid until you recall it cleanly days later.
+5. **Exam prep** (`course-tutor-exam-prep`): pick a topic and a round length; problems come one at
+   a time with no hints, then each answer gets marks, the first wrong step and its error type, a
+   chance to fix it yourself, and the worked solution. Optional focus mode builds the next rounds
+   mostly from your weakest sub-topics.
+
+It helps rather than replaces: it asks for your attempt before explaining, never does graded work
+(it works a parallel problem instead), and ends each lesson with something to do in your actual
+course.
 
 Your notes come first: it follows their notation and cites the page for each point. It may add
 standard material the notes skip, always marked **Beyond the notes**.
 
-Files it keeps, one folder per subject (default `courses/<subject>/`): `notes/`, `CURRICULUM.md`,
-`knowledge.md` (what you hold and when it is due), `sessions.md` (one line per session).
+One folder per subject (default `courses/<subject>/`). You fill `notes/`, `problems/` (problem
+sheets, past papers, solutions) and `answers/` (photos of your drill answers). The tutor writes
+only `tutor/`: `CURRICULUM.md`, `knowledge.md` (what you hold and when it is due), `sessions.md`
+(one line per session) and `drill-log.md` (every exam-prep problem and how it went).
 
 ## Install
 
-**Claude (claude.ai, desktop app):** zip the `course-tutor` folder and upload it
-under Settings, Capabilities, Skills. Then say "tutor me on <subject> from these notes".
+**Claude (claude.ai, desktop app):** zip each skill folder (`course-tutor`, `course-tutor-exam-prep`)
+and upload it under Settings, Capabilities, Skills. Then say "tutor me on <subject> from these
+notes" or "exam prep on <topic>".
 
-**Claude Code:** copy the `course-tutor` folder to `~/.claude/skills/`.
+**Claude Code:** copy both folders to `~/.claude/skills/`.
 
 **Codex (CLI, IDE, app):**
 
@@ -49,10 +64,10 @@ git clone https://github.com/mat-1-0/course-tutor; powershell -ExecutionPolicy B
 git clone https://github.com/mat-1-0/course-tutor && sh course-tutor/install.sh
 ```
 
-This copies the skill to `~/.agents/skills/course-tutor/`, the user-level folder Codex reads.
-Restart Codex and call it with `$course-tutor`.
+This copies both skills to `~/.agents/skills/`, the user-level folder Codex reads.
+Restart Codex and call them with `$course-tutor` or `$course-tutor-exam-prep`.
 
-**Any other chat app:** paste `course-tutor/SKILL.md` into a project's instructions, and attach your
+**Any other chat app:** paste a skill's `SKILL.md` into a project's instructions, and attach your
 notes and progress files in each chat.
 
 ## Credits

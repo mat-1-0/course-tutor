@@ -2,8 +2,8 @@
 
 An AI tutor skill that teaches you any subject from your own course notes. Give it your notes
 (PDFs, slides, Markdown, scans), and it builds a lesson plan from them, then teaches one idea at a
-time, textbook-style, with a diagram and a check question in every section, guided re-derivations
-of the key results, and spaced practice quizzes. It keeps a small progress record per subject, so
+time, textbook-style: short sections, each with a diagram and a loop of questions you have to
+answer, guided re-derivations of the key results, and spaced practice quizzes. It keeps a small progress record per subject, so
 each session picks up where the last one stopped.
 
 A second skill, `course-tutor-exam-prep`, drills you for exams on a topic: rounds of exam-style
@@ -20,9 +20,13 @@ any chat app, including Gemini.
    and how far along you are, and writes `CURRICULUM.md`: lessons in dependency order, each with
    its note pages, outcomes and the derivations worth working out yourself.
 2. **Lessons:** a few questions to find what you already understand, a short plan (at most eight
-   ideas), then a numbered section per idea: why it is needed, the idea in depth, a diagram, a
-   worked example, a summary and one check question. Miss the check and it repairs the missing
-   piece and asks again differently.
+   ideas), then a short numbered section per idea: a prediction to make first, why the idea is
+   needed, the idea, a diagram, a worked example with the last step left to you, and a loop of two
+   or three questions, one at a time. Get one wrong and it asks a narrower question that shows you
+   the contradiction instead of giving the answer; it grades strictly, sometimes pushes back on a
+   right answer, and re-asks earlier ideas without warning. A progress map tracks each idea from
+   0 (new) to 5 (could teach it), and a lesson closes only when every idea is at 4.
+   Say "show progress", "harder", "easier", "just tell me" or "save state" at any time.
 3. **Re-derive mode:** for a key result it states the problem, not the answer, and lets you
    derive it step by step, adding the assumption you missed or narrowing to two or three moves
    when you are stuck.
@@ -30,7 +34,7 @@ any chat app, including Gemini.
    right (2, 4, 8, 16, 30 days). Nothing counts as solid until you recall it cleanly days later.
 5. **Exam prep** (`course-tutor-exam-prep`): pick a topic and a round length; problems come one at
    a time with no hints, then each answer gets marks, the first wrong step and its error type, a
-   chance to fix it yourself, and the worked solution. Optional focus mode builds the next rounds
+   narrower question to fix it yourself, and the worked solution, plus a map of your sub-topics. Optional focus mode builds the next rounds
    mostly from your weakest sub-topics.
 
 It helps rather than replaces: it asks for your attempt before explaining, never does graded work
@@ -84,3 +88,5 @@ notes and progress files in each chat.
 ## Credits
 
 The re-derive mode is adapted from [Rederive](https://github.com/EricJujianZou/rederive) (MIT).
+The question loops, strict grading, progress levels and commands are adapted from Jane Street's
+[socratic-tutor](https://github.com/janestreet/agent_skills) skill (MIT).

@@ -11,7 +11,8 @@ problems from your notes and problem sheets (answer in text or with a photo of y
 review of what was right and wrong, then another round built from your mistakes.
 
 Each skill is a single `SKILL.md` in the open Agent Skills format, so it works in Claude (claude.ai,
-desktop, Claude Code) and OpenAI Codex, and its text works as instructions in any chat app.
+desktop, Claude Code), OpenAI Codex and Google Antigravity, and its text works as instructions in
+any chat app, including Gemini.
 
 ## How a course runs
 
@@ -66,6 +67,16 @@ git clone https://github.com/mat-1-0/course-tutor && sh course-tutor/install.sh
 
 This copies both skills to `~/.agents/skills/`, the user-level folder Codex reads.
 Restart Codex and call them with `$course-tutor` or `$course-tutor-exam-prep`.
+
+**Gemini:**
+
+* *Antigravity (IDE, CLI):* run the installer above with `-Gemini` (Windows) or `--gemini`
+  (macOS / Linux), e.g. `sh course-tutor/install.sh --gemini`. It copies both skills to
+  `~/.gemini/config/skills/` (every Antigravity product) and `~/.gemini/antigravity-cli/skills/`
+  (the CLI).
+* *Gemini app (web, phone):* open Customize, then Skills, and create one skill for each folder,
+  pasting its `SKILL.md` as the instructions. The app can't reach your computer, so attach your
+  notes and progress files in each chat and save the updated files it hands back.
 
 **Any other chat app:** paste a skill's `SKILL.md` into a project's instructions, and attach your
 notes and progress files in each chat.

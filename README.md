@@ -19,8 +19,8 @@ any chat app, including Gemini.
 1. **First session:** it skims your notes, asks your goal (an exam, understanding, problem sets)
    and how far along you are, and writes `CURRICULUM.md`: lessons in dependency order, each with
    its note pages, outcomes and the derivations worth working out yourself.
-2. **Lessons:** a few questions to find what you already understand, a short plan (at most eight
-   ideas), then a short numbered section per idea: a prediction to make first, why the idea is
+2. **Lessons:** a few questions to find what you already understand, a short plan sized to
+   how much the material really holds, then a short numbered section per idea: a prediction to make first, why the idea is
    needed, the idea, a diagram, a worked example with the last step left to you, and a loop of two
    or three questions, one at a time. Get one wrong and it asks a narrower question that shows you
    the contradiction instead of giving the answer; it grades strictly, sometimes pushes back on a

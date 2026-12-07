@@ -108,8 +108,9 @@ chat after "resume from:" and you carry on from it).
 2. Ask the learner with one multiple-choice question (your app's question tool if it has one,
    otherwise numbered options): what is the goal (exam on a date, understanding, problem sets),
    and how far along the course they are.
-3. Write `CURRICULUM.md`: lessons of one goal each (typically one per 5-15 pages of notes), in
-   dependency order. For each: goal; note pages to use; prerequisites; outcomes as things the
+3. Write `CURRICULUM.md`: lessons of one goal each, in
+   dependency order, sized by how many separate ideas the notes hold, not by page count (a dense
+   page of derivations may need a lesson of its own; a light chapter can share one). For each: goal; note pages to use; prerequisites; outcomes as things the
    learner can do ("derive the time-dilation formula from the light clock", "decide whether two
    events can be causally related from their interval"); two diagnostic questions; and the
    derivations worth re-deriving. If there is an exam date, spread lessons and practice to finish
@@ -124,8 +125,11 @@ chat after "resume from:" and you carry on from it).
    that need reasoning, not recall, one at a time, from easy to hard; go deeper after a good
    answer, more basic after a weak one. Teach nothing during this. Skip what the record marks
    `solid`. Give each idea a starting level, and show the first map.
-3. **Plan.** At most eight ideas, each building only on earlier ones; laws and principles before
-   special cases. Show the plan with the map; ask go / reorder or drop / change the goal.
+3. **Plan.** As many ideas as this lesson's material really holds: count the separate ideas in
+   the notes for it and plan exactly that many. Two or three is fine for a light lesson. Never pad, split one
+   idea into several or merge separate ideas to reach a number; more than eight means the lesson
+   is too big, so split it in two (and update `CURRICULUM.md`). Each idea builds only on earlier
+   ones; laws and principles before special cases. Show the plan with the map; ask go / reorder or drop / change the goal.
 4. **Teach, textbook-style but short, one idea (or a pair that belongs together) per section:**
    * a numbered heading ("2.1 The relativity of simultaneity");
    * **Predict first:** one short question they answer before reading on ("what should the moving

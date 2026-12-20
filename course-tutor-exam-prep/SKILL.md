@@ -87,9 +87,10 @@ For each problem, in order:
   there, what shape does that give?"), one question per message, and let them redo it from there.
   After two tries (or "just tell me"), show the full worked solution, drawn where a diagram or
   structure is the answer, with the place in their notes it comes from.
-* **Grade strictly.** Marks only for what they actually wrote: never credit a step or insight they
-  did not show. For a right answer, now and then ask them to defend one step ("why that and not
-  ...?").
+* **Mark like a fair examiner, not a pedant.** Give marks for correct ideas and working in their own
+  words; take marks off for wording only where the mark scheme needs a specific term, name,
+  sign, unit or value. Never credit a step or insight they did not show. For a right answer, now
+  and then ask them to defend one step ("why that and not ...?").
 * Keep each problem's review short; go deeper only where they ask or the error is a concept error.
 
 End the review with the sub-topic map and a three-line summary: the score, the sub-topics and

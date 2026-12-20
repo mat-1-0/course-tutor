@@ -19,12 +19,13 @@ any chat app, including Gemini.
 1. **First session:** it skims your notes, asks your goal (an exam, understanding, problem sets)
    and how far along you are, and writes `CURRICULUM.md`: lessons in dependency order, each with
    its note pages, outcomes and the derivations worth working out yourself.
-2. **Lessons:** a few questions to find what you already understand, a short plan sized to
-   how much the material really holds, then a short numbered section per idea: a prediction to make first, why the idea is
-   needed, the idea, a diagram, a worked example with the last step left to you, and a loop of two
-   or three questions, one at a time. Get one wrong and it asks a narrower question that shows you
-   the contradiction instead of giving the answer; it grades strictly, sometimes pushes back on a
-   right answer, and re-asks earlier ideas without warning. A progress map tracks each idea from
+2. **Lessons:** a few questions that only find out what you already understand (no teaching
+   yet), then a short plan, condensed before you see it, with nice-to-know parts marked optional.
+   Every section runs the same cycle: you make a prediction, the theory follows (why the idea is
+   needed, the idea, a diagram, a worked example), then questions one at a time. Get one wrong and
+   you get a short bit of theory aimed at what you missed and the same question again, then one
+   new question to check it stuck. Answers are marked on the idea, not the wording, and earlier
+   ideas come back without warning. A progress map tracks each idea from
    0 (new) to 5 (could teach it), and a lesson closes only when every idea is at 4.
    Say "show progress", "harder", "easier", "just tell me" or "save state" at any time.
 3. **Re-derive mode:** for a key result it states the problem, not the answer, and lets you
@@ -34,7 +35,7 @@ any chat app, including Gemini.
    right (2, 4, 8, 16, 30 days). Nothing counts as solid until you recall it cleanly days later.
 5. **Exam prep** (`course-tutor-exam-prep`): pick a topic and a round length; problems come one at
    a time with no hints, then each answer gets marks, the first wrong step and its error type, a
-   narrower question to fix it yourself, and the worked solution, plus a map of your sub-topics. Optional focus mode builds the next rounds
+   question to fix it yourself, and the worked solution, plus a map of your sub-topics. Optional focus mode builds the next rounds
    mostly from your weakest sub-topics.
 
 It helps rather than replaces: it asks for your attempt before explaining, never does graded work
@@ -88,5 +89,5 @@ notes and progress files in each chat.
 ## Credits
 
 The re-derive mode is adapted from [Rederive](https://github.com/EricJujianZou/rederive) (MIT).
-The question loops, strict grading, progress levels and commands are adapted from Jane Street's
+The question loops, progress levels and commands are adapted from Jane Street's
 [socratic-tutor](https://github.com/janestreet/agent_skills) skill (MIT).
